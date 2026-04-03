@@ -1,0 +1,197 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delicious Bits Food Delivery</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="fixed-search" id="fixedSearch">
+        <div class="search-left">
+            <button id="homeBtn" class="btn-secondary" style="margin-right:8px;">⬅️</button>
+            <img src="image/logo.png" alt="Logo" class="logo-img" onerror="this.style.display='none'" />
+            <span>Delicious Bits</span>
+        </div>
+        <div class="search-bar">
+            <input id="restaurantSearch" type="search" placeholder="Search restaurants or dishes..." />
+            <button id="searchBtn">Search</button>
+        </div>
+        <div class="profile-control">
+            <button id="homeShortcutBtn" class="btn-secondary" style="margin-right:8px;">Home</button>
+            <button id="cartBtn" class="btn-secondary">Cart (<span id="cartCount">0</span>)</button>
+            <button id="ordersBtn" class="btn-secondary">Orders</button>
+            <button id="reviewBtn" class="btn-secondary">Reviews</button>
+            <button id="profileBtn">Profile</button>
+            <button id="logoutBtn" class="btn-danger">Logout</button>
+        </div>
+    </div>
+
+    <main>
+        <section id="landing" class="page-section landing-page">
+            <div class="landing-overlay"></div>
+            <div class="landing-content">
+                <h1>Welcome to Delicious Bits</h1>
+                <p>Instant food delivery from local restaurants. Sign in and begin your taste journey.</p>
+                <button id="getStartedBtn" class="btn-primary">Get Started</button>
+            </div>
+        </section>
+
+        <section id="auth" class="page-section hidden">
+            <div class="card auth-card">
+                <div class="tab-group">
+                    <button id="tabLogin" class="tab active">Login</button>
+                    <button id="tabRegister" class="tab">Register</button>
+                </div>
+
+                <form id="loginForm" class="form-group active">
+                    <h2>Login</h2>
+                    <input type="email" id="loginEmail" placeholder="Email" required />
+                    <input type="password" id="loginPassword" placeholder="Password" required />
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+
+                <form id="registerForm" class="form-group">
+                    <h2>Register</h2>
+                    <input type="text" id="regName" placeholder="Name" required />
+                    <input type="email" id="regEmail" placeholder="Email" required />
+                    <input type="password" id="regPassword" placeholder="Password" required />
+                    <div class="radio-group">
+                        <label><input type="radio" name="role" value="user" checked /> User</label>
+                        <label><input type="radio" name="role" value="admin" /> Admin</label>
+                    </div>
+                    <input type="number" id="regAge" placeholder="Age" min="10" required />
+                    <button type="submit" class="btn-primary">Sign Up</button>
+                </form>
+                <div id="authMessage" class="message"></div>
+            </div>
+        </section>
+
+        <section id="details" class="page-section hidden">
+            <div class="card">
+                <h2>Complete your profile</h2>
+                <p>Please enter local details so we can deliver correctly.</p>
+                <form id="detailsForm" class="form-group">
+                    <input type="text" id="city" placeholder="City" required />
+                    <input type="text" id="address" placeholder="Full address" required />
+                    <input type="text" id="pincode" placeholder="Pincode / ZIP" required />
+                    <button type="submit" class="btn-primary">Continue to Delicious Bits</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="home" class="page-section hidden">
+            <div class="welcome-banner" id="welcomeBanner">
+                <div class="welcome-overlay"></div>
+                <div class="welcome-text">
+                    <h1>Welcome to Delicious Bits</h1>
+                    <p>Best food delivery experience with fresh flavors and fast delivery.</p>
+                </div>
+            </div>
+
+            <div class="restaurant-intro">
+                <h2>Restaurants around you</h2>
+                <p id="userDetailsParagraph"></p>
+                <div class="restaurant-selector">
+                    <label for="restaurantSelect">Choose restaurant:</label>
+                    <select id="restaurantSelect"></select>
+                </div>
+            </div>
+
+            <section id="adminPanel" class="admin-panel hidden">
+                <h3>Admin Panel: Add restaurant + menu item</h3>
+                <div class="card">
+                    <h4>Add Restaurant</h4>
+                    <form id="restaurantForm" class="form-group">
+                        <input type="text" id="restaurantName" placeholder="Restaurant Name" required />
+                        <input type="text" id="restaurantCity" placeholder="City" required />
+                        <button type="submit" class="btn-secondary">Add Restaurant</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <h4>Add Menu Item</h4>
+                    <form id="menuItemForm" class="form-group">
+                        <select id="menuRestaurantSelect"></select>
+                        <input type="text" id="menuName" placeholder="Item Name" required />
+                        <input type="text" id="menuDesc" placeholder="Description" required />
+                        <input type="number" id="menuPrice" placeholder="Price" required />
+                        <input type="text" id="menuCategory" placeholder="Category (mains, desserts, etc)" required />
+                        <select id="menuDiet" required>
+                            <option value="">Diet Type</option>
+                            <option value="for-gym">For Gym</option>
+                        </select>
+                        <input type="text" id="menuImage" placeholder="Image URL" required />
+                        <button type="submit" class="btn-secondary">Add Menu Item</button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="menu-filter">
+                <button class="category-btn filter-btn active" data-category="all">All</button>
+                <button class="category-btn filter-btn" data-category="mains">Main Course</button>
+                <button class="category-btn filter-btn" data-category="dessert">Dessert</button>
+                <button class="category-btn filter-btn" data-category="appetizers">Appetizers</button>
+                <button class="category-btn filter-btn" data-category="beverages">Beverages</button>
+            </section>
+
+            <section class="diet-filter" style="margin: 15px 0; text-align: center;">
+                <button class="diet-btn filter-btn active" data-diet="for-gym">For Gym</button>
+            </section>
+
+            <div id="menuGrid" class="menu-grid"></div>
+        </section>
+
+        <section id="profileSection" class="page-section hidden profile-section">
+            <div class="card">
+                <h2>User Profile</h2>
+                <div id="profileData"></div>
+                <button id="editProfileBtn" class="btn-primary">Edit Profile</button>
+            </div>
+        </section>
+
+        <section id="cartSection" class="page-section hidden">
+            <div class="card">
+                <h2>Cart</h2>
+                <div id="cartItems"></div>
+                <p><strong>Total:</strong> ₹<span id="cartTotal">0</span></p>
+                <button id="checkoutBtn" class="btn-primary">Checkout</button>
+            </div>
+        </section>
+
+        <section id="ordersSection" class="page-section hidden">
+            <div class="card">
+                <h2>Your Orders</h2>
+                <div id="ordersList"></div>
+            </div>
+        </section>
+
+        <section id="reviewSection" class="page-section hidden">
+            <div class="card">
+                <h2>Reviews</h2>
+                <form id="reviewForm" class="form-group">
+                    <input type="text" id="reviewText" placeholder="Write your review..." required />
+                    <select id="reviewRating" required>
+                        <option value="">Rate us</option>
+                        <option value="5">5 - Excellent</option>
+                        <option value="4">4 - Good</option>
+                        <option value="3">3 - Average</option>
+                        <option value="2">2 - Bad</option>
+                        <option value="1">1 - Terrible</option>
+                    </select>
+                    <button type="submit" class="btn-primary">Submit Review</button>
+                </form>
+                <div id="reviewsList" class="reviews-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Delicious Bits. All rights reserved.</p>
+            <p>Contact: deliciousbits@example.com | +91 98765 43210</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
